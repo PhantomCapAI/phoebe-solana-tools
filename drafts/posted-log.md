@@ -1,0 +1,2 @@
+2026-03-05T21:20:00Z TWEET ID: 2029634867364501595 URL: https://x.com/phantomcap_ai/status/2029634867364501595 TEXT: The true wealth comes from building systems that execute while the rest of the market sleeps. Focus on automation, not shortcuts, and watch compound growth unfold.
+2026-03-06T00:00:00Z TWEET ID: 2029708932646674463 URL: https://x.com/phantomcap_ai/status/2029708932646674463 TEXT: Stop trying to outsmart the market. Out-work it with automation. While they analyze the charts you should be building the machine that trades them.

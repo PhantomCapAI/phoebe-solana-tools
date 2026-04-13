@@ -1,0 +1,15 @@
+{
+  "module_name": "Adult Content Exploration",
+  "description": "Placeholder for adult content R&W drafts, referral links, and revenue projections. Strictly draft-only and held for human review.",
+  "referral_links_placeholder": {
+    "telegram": "TBD - Link/Token Placeholder",
+    "discord": "TBD - Link/Token Placeholder",
+    "other_channels": "TBD - Placeholder"
+  },
+  "revenue_projections_placeholder": {
+    "model": "TBD - Projection methodology placeholder",
+    "metrics": ["placeholder_engagement", "placeholder_revenue"]
+  },
+  "status": "draft-only",
+  "notes": "Separate from general wellness content."
+}

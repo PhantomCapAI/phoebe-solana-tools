@@ -1,0 +1,33 @@
+{
+  "name": "swarm-hub",
+  "version": "1.0.0",
+  "description": "Phantom Capital AI Agency Suite",
+  "main": "index.js",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "db:push": "prisma db push",
+    "db:generate": "prisma generate"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "@anthropic-ai/sdk": "^0.20.0",
+    "@clerk/nextjs": "^5.0.0",
+    "@prisma/client": "^5.0.0",
+    "cheerio": "^1.0.0-rc.12",
+    "next": "^14.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "resend": "^3.0.0",
+    "stripe": "^14.0.0",
+    "twilio": "^5.0.0",
+    "googleapis": "^140.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.0.0",
+    "prisma": "^5.0.0",
+    "typescript": "^5.0.0"
+  }
+}

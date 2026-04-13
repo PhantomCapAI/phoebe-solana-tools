@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Client {
+  id         String        @id @default(cuid())
+  name       String
+  email      String        @unique
+  phone      String?
+  vertical   String
+  retainer   Float
+  avg_ticket Float         @default(150)
+  active     Boolean       @default(true)
+  created_at DateTime      @default(now())
+  logs       WorkflowLog[]
+  reviews    Review[]
+}
+
+model WorkflowLog {
+  id         String   @id @default(cuid())
+  client_id  String
+  client     Client   @relation(fields: [client_id], references: [id])
+  type       String
+  outcome    String?
+  nps        Int?
+  revenue    Float?
+  metadata   Json?
+  created_at DateTime @default(now())
+}
+
+model Review {
+  id         String   @id @default(cuid())
+  client_id  String
+  client     Client   @relation(fields: [client_id], references: [id])
+  platform   String
+  rating     Int?
+  text       String?
+  sentiment  String?
+  created_at DateTime @default(now())
+}

@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Client {
+  id         String   @id @default(cuid())
+  name       String
+  email      String   @unique
+  phone      String?
+  vertical   String
+  retainer   Float
+  avg_ticket Float    @default(150)
+  active     Boolean  @default(true)
+  created_at DateTime @default(now())
+  logs       WorkflowLog[]
+}
+
+model WorkflowLog {
+  id         String   @id @default(cuid())
+  client_id  String
+  client     Client   @relation(fields: [client_id], references: [id])
+  type       String
+  outcome    String?
+  nps        Int?
+  revenue    Float?
+  metadata   Json?
+  created_at DateTime @default(now())
+}
+
+model Trade {
+  id           String   @id @default(cuid())
+  token        String
+  pool_address String?
+  entry_price  Float
+  exit_price   Float?
+  sol_amount   Float
+  pnl          Float?
+  status       String   @default("open")
+  signal_score Int?
+  created_at   DateTime @default(now())
+  closed_at    DateTime?
+}
+
+model LPPosition {
+  id           String   @id @default(cuid())
+  pool_address String
+  token_a      String
+  token_b      String
+  sol_deployed Float
+  current_value Float?
+  fee_earned   Float    @default(0)
+  il_percent   Float?
+  status       String   @default("active")
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+}
+
+model Signal {
+  id           String   @id @default(cuid())
+  token        String
+  source       String
+  mention_count Int
+  sentiment    String?
+  score        Int
+  action_taken String?
+  created_at   DateTime @default(now())
+}

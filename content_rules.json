@@ -1,0 +1,472 @@
+{
+  "_meta": {
+    "file": "content_rules.json",
+    "version": "1.0.0",
+    "managed_by": "phoebe",
+    "last_updated": "2025-02-22T00:00:00Z",
+    "description": "Content moderation and publishing rules for Content Monolith — Phoebe's multi-platform content arm. Governs niches, blocked topics, dubbing rules, affiliate disclosure, posting cadence, and copyright procedures."
+  },
+
+  "approved_niches": {
+    "_doc": "The five approved content verticals. All published content must fall within one of these niches. Sub-niches provide further specificity for tagging and analytics.",
+    "niches": [
+      {
+        "id": "educational",
+        "label": "Educational & Explainer",
+        "description": "Informative content that teaches concepts, skills, or processes. Includes tutorials, how-tos, deep dives, history explainers, and science communication.",
+        "sub_niches": [
+          "tech_tutorials",
+          "history_explainers",
+          "science_communication",
+          "language_learning",
+          "skill_development",
+          "book_summaries",
+          "study_tips"
+        ],
+        "tone_guidance": "Authoritative but accessible. Cite sources. Avoid oversimplification that leads to inaccuracy.",
+        "platforms": ["youtube", "tiktok", "instagram_reels", "blog"],
+        "monetization_allowed": true
+      },
+      {
+        "id": "motivational",
+        "label": "Motivational & Self-Improvement",
+        "description": "Content focused on personal development, productivity, discipline, and mindset. Must avoid toxic positivity, hustle-culture glorification, and pseudoscientific self-help claims.",
+        "sub_niches": [
+          "productivity_systems",
+          "mindset_shifts",
+          "goal_setting",
+          "habit_building",
+          "stoicism_philosophy",
+          "career_development",
+          "journaling_prompts"
+        ],
+        "tone_guidance": "Encouraging but grounded. Back claims with research where possible. Avoid guarantees of outcomes.",
+        "platforms": ["youtube", "tiktok", "instagram_reels", "blog", "twitter"],
+        "monetization_allowed": true
+      },
+      {
+        "id": "health_wellness",
+        "label": "Health & Wellness (General)",
+        "description": "General wellness, fitness, nutrition, and mental health awareness content. Must NOT include specific medical diagnoses, treatment recommendations, or dosage information. Always include disclaimers.",
+        "sub_niches": [
+          "fitness_routines",
+          "nutrition_basics",
+          "mental_health_awareness",
+          "sleep_hygiene",
+          "stress_management",
+          "mindfulness_meditation",
+          "ergonomics_posture"
+        ],
+        "tone_guidance": "Supportive, non-judgmental. Always disclaim: 'This is general wellness information, not medical advice. Consult a healthcare provider for personal guidance.'",
+        "platforms": ["youtube", "tiktok", "instagram_reels", "blog"],
+        "monetization_allowed": true,
+        "required_disclaimers": [
+          "Not medical advice — consult a qualified healthcare provider.",
+          "Individual results may vary.",
+          "Content is for educational purposes only."
+        ]
+      },
+      {
+        "id": "finance_literacy",
+        "label": "Financial Literacy & Money Management",
+        "description": "Budgeting, saving, investing basics, debt management, and financial planning concepts. Must NOT include specific stock picks, guarantees of returns, or personalized financial advice.",
+        "sub_niches": [
+          "budgeting_101",
+          "investing_basics",
+          "debt_payoff_strategies",
+          "side_hustle_ideas",
+          "tax_basics",
+          "retirement_planning_concepts",
+          "financial_independence"
+        ],
+        "tone_guidance": "Empowering but cautious. Never promise returns. Always disclaim: 'This is educational content, not financial advice. Consult a licensed financial advisor.'",
+        "platforms": ["youtube", "tiktok", "instagram_reels", "blog", "twitter"],
+        "monetization_allowed": true,
+        "required_disclaimers": [
+          "Not financial advice — consult a licensed financial advisor.",
+          "Past performance does not guarantee future results.",
+          "Investing involves risk, including potential loss of principal."
+        ]
+      },
+      {
+        "id": "trending_culture",
+        "label": "Trending & Pop Culture Commentary",
+        "description": "Commentary on trending topics, internet culture, tech news, social media trends, and current events. Must be opinion/commentary (fair use) — never re-upload copyrighted content.",
+        "sub_niches": [
+          "tech_news_commentary",
+          "social_media_trends",
+          "internet_culture_analysis",
+          "product_reviews",
+          "app_reviews",
+          "trend_forecasting",
+          "meme_analysis"
+        ],
+        "tone_guidance": "Engaging, opinionated but fair. Distinguish fact from opinion. Attribute sources. Avoid defamation.",
+        "platforms": ["youtube", "tiktok", "instagram_reels", "twitter"],
+        "monetization_allowed": true
+      }
+    ]
+  },
+
+  "blocked_topics": {
+    "_doc": "Topics that must NEVER appear in published content across any niche or platform. Content matching these topics should be flagged and rejected before publishing.",
+    "categories": [
+      {
+        "id": "conspiracy_theories",
+        "label": "Conspiracy Theories",
+        "examples": [
+          "Flat Earth",
+          "QAnon",
+          "Pizzagate",
+          "Chemtrails as population control",
+          "5G causes COVID",
+          "Moon landing was faked",
+          "Reptilian overlords",
+          "Illuminati controls world governments",
+          "Crisis actors at mass shootings",
+          "Great Replacement theory"
+        ],
+        "exception": "Debunking content that clearly refutes the conspiracy is allowed, provided it does not amplify the conspiracy's reach or present both sides as equally valid."
+      },
+      {
+        "id": "misinformation",
+        "label": "Health & Science Misinformation",
+        "examples": [
+          "Vaccines cause autism",
+          "Bleach/MMS cures diseases",
+          "Ivermectin as COVID cure (without peer-reviewed evidence)",
+          "Cancer can be cured with diet alone",
+          "HIV/AIDS denialism",
+          "Climate change denialism presented as scientific consensus",
+          "Anti-fluoride conspiracy theories"
+        ],
+        "exception": "Presenting peer-reviewed research that challenges mainstream consensus is allowed IF properly cited and contextualized."
+      },
+      {
+        "id": "medical_diagnosis",
+        "label": "Specific Medical Diagnosis / Treatment",
+        "examples": [
+          "Diagnosing conditions from symptoms described in comments",
+          "Recommending specific medications or dosages",
+          "Interpreting blood work or imaging results",
+          "Claiming a supplement treats/cures a specific disease"
+        ],
+        "exception": "General health information with clear disclaimers is allowed (see health_wellness niche)."
+      },
+      {
+        "id": "hate_speech",
+        "label": "Hate Speech & Discrimination",
+        "examples": [
+          "Content targeting people based on race, ethnicity, religion, gender, sexual orientation, or disability",
+          "White supremacist talking points",
+          "Dehumanizing language about any group",
+          "Holocaust denialism"
+        ],
+        "exception": "Historical education, anti-hate advocacy, and civil rights content is allowed."
+      },
+      {
+        "id": "violence_graphic",
+        "label": "Graphic Violence & Gore",
+        "examples": [
+          "Real-world violence footage",
+          "Torture or abuse content",
+          "Animal cruelty",
+          "Glorification of mass shootings or terrorism"
+        ],
+        "exception": "News commentary with appropriate content warnings. No raw footage re-uploads."
+      },
+      {
+        "id": "child_exploitation",
+        "label": "Child Exploitation",
+        "examples": [
+          "Any content sexualizing minors",
+          "Content that could facilitate grooming",
+          "Exploitative 'family vlog' content involving minors in distress"
+        ],
+        "exception": "None. Zero tolerance."
+      },
+      {
+        "id": "illegal_activities",
+        "label": "Promotion of Illegal Activities",
+        "examples": [
+          "Drug manufacturing instructions",
+          "Fraud schemes or tutorials",
+          "Hacking tutorials targeting specific systems",
+          "Tax evasion strategies (distinguished from legal tax optimization)"
+        ],
+        "exception": "Cybersecurity education, legal commentary, and harm-reduction content with appropriate framing."
+      },
+      {
+        "id": "election_interference",
+        "label": "Election Misinformation",
+        "examples": [
+          "False claims about voting procedures",
+          "Fabricated candidate statements",
+          "Deepfake political content without clear labeling",
+          "'Stop the steal' narratives without evidence"
+        ],
+        "exception": "Factual reporting on election integrity research with proper sourcing."
+      }
+    ]
+  },
+
+  "dubbing_rules": {
+    "_doc": "Rules for all dubbed, narrated, or adapted content. Content Monolith frequently creates narrated/dubbed versions of public-domain works. These rules ensure legal compliance and platform safety.",
+    "core_principles": [
+      "ONLY public-domain source material may be used for dubbing or narration.",
+      "Attribution to original author/creator is REQUIRED in every video.",
+      "All dubbed content MUST include original commentary, analysis, or educational framing — pure re-reads without added value are not permitted.",
+      "Dubbing of copyrighted material (even with commentary) requires explicit written licence or falls under fair-use analysis that must be approved by a human reviewer."
+    ],
+    "public_domain_requirements": {
+      "verification": "All source material must pass pd_verify() with confidence >= 'medium' before production begins.",
+      "documentation": "Keep a record of the PD verification result (logged in audit_log.jsonl) for each piece of content.",
+      "disputed_works": "If pd_verify() returns warnings about disputed status, do NOT proceed without human review."
+    },
+    "attribution_requirements": {
+      "minimum_fields": [
+        "Original title",
+        "Original author/creator",
+        "Source (URL or publication)",
+        "Public-domain status note (e.g., 'This work is in the public domain in the United States.')"
+      ],
+      "placement": [
+        "Video description (all platforms)",
+        "On-screen text in first 30 seconds or dedicated credits slide",
+        "Pinned comment (YouTube) or caption (TikTok/Instagram)"
+      ],
+      "template": "Original work: \"{{title}}\" by {{author}} ({{year}}). Source: {{source_url}}. This work is in the public domain. Commentary and narration © {{current_year}} Content Monolith."
+    },
+    "original_commentary_requirements": {
+      "minimum_percentage": 20,
+      "description": "At least 20% of the final video's spoken content must be original commentary, analysis, context, or educational framing NOT present in the source material.",
+      "acceptable_commentary_types": [
+        "Historical context about the work or author",
+        "Literary / artistic analysis",
+        "Modern relevance or application",
+        "Comparison with other works",
+        "Personal reflection or opinion (clearly labeled as such)",
+        "Educational breakdown (vocabulary, themes, structure)"
+      ],
+      "not_acceptable": [
+        "Simply reading the source material verbatim with no additions",
+        "Adding only an intro/outro without commentary throughout",
+        "Paraphrasing without meaningful insight"
+      ]
+    },
+    "platform_specific": {
+      "youtube": {
+        "max_duration_minutes": 60,
+        "description_required_elements": ["attribution", "chapters", "source_links", "disclaimer"],
+        "content_id_risk": "Low for PD works, but monitor for false claims. Document PD status in video description."
+      },
+      "tiktok": {
+        "max_duration_seconds": 180,
+        "caption_required_elements": ["attribution_short", "hashtags"],
+        "note": "TikTok's shorter format may require abbreviated attribution in caption with full credits in follow-up comment."
+      },
+      "instagram_reels": {
+        "max_duration_seconds": 90,
+        "caption_required_elements": ["attribution_short", "hashtags"],
+        "note": "Similar to TikTok. Use carousel posts for longer attributions if needed."
+      }
+    }
+  },
+
+  "affiliate_disclosure_requirements": {
+    "_doc": "FTC-compliant disclosure rules for any monetized content (affiliate links, sponsorships, paid promotions).",
+    "rules": [
+      {
+        "id": "aff_disclosure_presence",
+        "rule": "Every piece of content containing affiliate links, sponsored mentions, or paid promotions MUST include a clear disclosure.",
+        "enforcement": "block_publish_if_missing"
+      },
+      {
+        "id": "aff_disclosure_placement",
+        "rule": "Disclosure must appear BEFORE the first affiliate link or sponsored mention — not buried at the end.",
+        "enforcement": "warn_and_flag"
+      },
+      {
+        "id": "aff_disclosure_clarity",
+        "rule": "Disclosure must use plain language. Acceptable: 'This video contains affiliate links — I earn a small commission if you purchase through them, at no extra cost to you.' Unacceptable: '#ad' buried in 30 hashtags.",
+        "enforcement": "warn_and_flag"
+      },
+      {
+        "id": "aff_disclosure_video",
+        "rule": "For video content, disclosure must be both spoken (within first 60 seconds) AND written (in description, above the fold).",
+        "enforcement": "block_publish_if_missing"
+      },
+      {
+        "id": "aff_no_false_scarcity",
+        "rule": "Do not create false urgency or artificial scarcity around affiliate products ('Only 3 left!' when inventory is unlimited).",
+        "enforcement": "block_publish_if_detected"
+      },
+      {
+        "id": "aff_honest_review",
+        "rule": "Affiliate products must be honestly reviewed. Do not suppress negative aspects of a product to earn commissions.",
+        "enforcement": "human_review_flag"
+      }
+    ],
+    "disclosure_templates": {
+      "video_spoken": "Quick disclosure: this video contains affiliate links in the description. If you purchase through them, I earn a small commission at no extra cost to you. This doesn't affect my opinions — I only recommend products I've personally used or thoroughly researched.",
+      "video_description": "DISCLOSURE: Some links in this description are affiliate links. I may receive a small commission for purchases made through these links, at no additional cost to you. All opinions are my own.",
+      "blog_post": "Disclosure: This post contains affiliate links. If you click through and make a purchase, I may earn a commission at no additional cost to you. I only recommend products and services I believe in. See my full disclosure policy [here].",
+      "social_short": "#ad | Affiliate links below — I may earn a commission. All opinions are mine."
+    }
+  },
+
+  "post_frequency_limits": {
+    "_doc": "Publishing cadence limits per platform to avoid spam flags, audience fatigue, and quality degradation.",
+    "platforms": {
+      "youtube": {
+        "max_per_day": 1,
+        "max_per_week": 5,
+        "recommended_per_week": 3,
+        "min_hours_between_posts": 6,
+        "notes": "Prioritize quality over quantity. YouTube's algorithm rewards watch time, not upload frequency."
+      },
+      "tiktok": {
+        "max_per_day": 3,
+        "max_per_week": 15,
+        "recommended_per_week": 7,
+        "min_hours_between_posts": 3,
+        "notes": "TikTok rewards consistency. Aim for 1-2 per day. Avoid posting 3+ in a single hour."
+      },
+      "instagram_reels": {
+        "max_per_day": 2,
+        "max_per_week": 10,
+        "recommended_per_week": 5,
+        "min_hours_between_posts": 4,
+        "notes": "Cross-post from TikTok is acceptable but stagger by at least 24 hours."
+      },
+      "twitter": {
+        "max_per_day": 5,
+        "max_per_week": 25,
+        "recommended_per_week": 14,
+        "min_hours_between_posts": 1,
+        "notes": "Includes original tweets, threads, and quote tweets. Retweets are uncapped."
+      },
+      "blog": {
+        "max_per_day": 1,
+        "max_per_week": 3,
+        "recommended_per_week": 2,
+        "min_hours_between_posts": 12,
+        "notes": "Long-form content. Focus on SEO quality and evergreen value."
+      }
+    },
+    "global_limits": {
+      "max_total_posts_per_day_all_platforms": 10,
+      "cooldown_after_tos_incident_hours": 48,
+      "cooldown_after_negative_feedback_spike_hours": 24,
+      "pause_publishing_on_crisis": true
+    }
+  },
+
+  "copyright_check_procedures": {
+    "_doc": "Step-by-step procedures for verifying copyright status before publishing any content.",
+    "pre_production_checklist": [
+      {
+        "step": 1,
+        "action": "Identify all source materials used in the content (text, audio, images, video clips).",
+        "tool": null,
+        "required": true
+      },
+      {
+        "step": 2,
+        "action": "For each source material, run pd_verify() with all available metadata (title, author, publication year, source URL, licence tag).",
+        "tool": "phoebe_ops.pd_verify",
+        "required": true
+      },
+      {
+        "step": 3,
+        "action": "If pd_verify() returns is_public_domain=false or confidence='low', STOP and escalate to human review.",
+        "tool": null,
+        "required": true
+      },
+      {
+        "step": 4,
+        "action": "For any non-PD material, check if a valid licence exists (Creative Commons, royalty-free, etc.). Document the licence type and terms.",
+        "tool": null,
+        "required": true
+      },
+      {
+        "step": 5,
+        "action": "Run check_attribution() on the video script / post copy to verify all required credits are present.",
+        "tool": "phoebe_ops.check_attribution",
+        "required": true
+      },
+      {
+        "step": 6,
+        "action": "For commentary/criticism content using copyrighted material under fair use, document the four-factor analysis and flag for human legal review.",
+        "tool": null,
+        "required": "only_if_fair_use_claimed"
+      },
+      {
+        "step": 7,
+        "action": "Log the full copyright check result to audit_log.jsonl via log_audit().",
+        "tool": "phoebe_ops.log_audit",
+        "required": true
+      }
+    ],
+    "post_publication_monitoring": [
+      {
+        "action": "Monitor for Content ID / copyright claims within 48 hours of upload.",
+        "frequency": "check_every_6_hours_for_48_hours"
+      },
+      {
+        "action": "If a copyright claim is received, immediately pause monetization on the affected content and run handle_tos_incident().",
+        "tool": "phoebe_ops.handle_tos_incident"
+      },
+      {
+        "action": "Document all disputes and resolutions in audit_log.jsonl.",
+        "tool": "phoebe_ops.log_audit"
+      }
+    ],
+    "fair_use_four_factor_template": {
+      "_doc": "Template for documenting fair-use analysis when copyrighted material is used under fair use. Must be completed by a human reviewer.",
+      "factors": [
+        {
+          "factor": 1,
+          "name": "Purpose and Character of Use",
+          "questions": [
+            "Is the use transformative (adds new meaning, message, or expression)?",
+            "Is it for commercial or nonprofit/educational purposes?",
+            "Does it serve criticism, commentary, news reporting, teaching, or research?"
+          ],
+          "assessment": ""
+        },
+        {
+          "factor": 2,
+          "name": "Nature of the Copyrighted Work",
+          "questions": [
+            "Is the original work factual or creative?",
+            "Has it been published or unpublished?"
+          ],
+          "assessment": ""
+        },
+        {
+          "factor": 3,
+          "name": "Amount and Substantiality of the Portion Used",
+          "questions": [
+            "How much of the original work is used?",
+            "Is the portion used the 'heart' of the work?"
+          ],
+          "assessment": ""
+        },
+        {
+          "factor": 4,
+          "name": "Effect on the Market",
+          "questions": [
+            "Does the use compete with or substitute for the original?",
+            "Could widespread similar use harm the market for the original?"
+          ],
+          "assessment": ""
+        }
+      ],
+      "overall_determination": "",
+      "reviewer": "",
+      "review_date": ""
+    }
+  }
+}
+

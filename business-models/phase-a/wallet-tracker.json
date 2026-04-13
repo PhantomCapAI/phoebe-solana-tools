@@ -1,0 +1,13 @@
+{
+  "wallet_name": "Phase A Operations",
+  "public_address": "0xeBa3d756E948232Ee18FAAE58583c5D5D90D1117",
+  "initial_balance_usdc": 160,
+  "budget_usdc": 160,
+  "period": "Weeks 1-2",
+  "spent_usdc": 0,
+  "remaining_usdc": 160,
+  "transactions": [],
+  "last_updated": "2026-03-01T08:30:00Z",
+  "alerts_enabled": true,
+  "alert_threshold_usdc": 128
+}

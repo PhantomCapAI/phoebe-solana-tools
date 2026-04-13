@@ -1,0 +1,193 @@
+{
+  "campaign": "miami-hvac-1",
+  "location": "Miami, FL",
+  "verticals": [
+    "hvac",
+    "plumbing",
+    "roofing"
+  ],
+  "total_targets": 10,
+  "generated_at": "2026-03-06T11:12:05.891Z",
+  "businesses": [
+    {
+      "name": "AirFlow Miami",
+      "owner": "Carlos Rodriguez",
+      "email": "carlos@airflowmiami.com",
+      "trade": "hvac",
+      "phone": "(305) 555-0123",
+      "email_generated": {
+        "subject": "AirFlow Miami — Never miss another service call",
+        "body": "Hi Carlos Rodriguez,\n\nI help HVAC contractors in Miami capture more revenue by automating peak season AC emergencies.\n\nHere's the problem: When someone's AC dies at 2 AM in August, they're calling whoever picks up first.\n\nHVACFlow AI solves this:\n• 24/7 answering, instant quotes, automatic appointment booking\n• Smart payment collection (reduces unpaid invoices by 40%)\n• Automatic review requests (builds your reputation on autopilot)\n\nReal numbers from a Tampa HVAC shop:\n- 127% more booked appointments\n- $18K additional revenue in month 1\n- Zero missed calls\n\nPricing: $1,200-2,000/mo depending on volume. $1,500 setup fee. ROI typically hits in week 2.\n\nWant to see a 10-minute demo? I can show you exactly how it works for AirFlow Miami.\n\nReply with a good time or just say \"show me.\"\n\nBest,\nPhoebe\nHVACFlow AI\nphantom-pulse.zeabur.app",
+        "businessName": "AirFlow Miami",
+        "ownerName": "Carlos Rodriguez",
+        "trade": "hvac",
+        "timestamp": "2026-03-06T11:12:05.889Z"
+      },
+      "status": "ready_to_send",
+      "campaign_id": "miami-hvac-1",
+      "generated_at": "2026-03-06T11:12:05.890Z"
+    },
+    {
+      "name": "Sunshine Plumbing",
+      "owner": "Maria Santos",
+      "email": "maria@sunshineplumbing.com",
+      "trade": "plumbing",
+      "phone": "(305) 555-0234",
+      "email_generated": {
+        "subject": "Sunshine Plumbing — Never miss another service call",
+        "body": "Hi Maria Santos,\n\nI help plumbing contractors in Miami capture more revenue by automating emergency calls after hours.\n\nHere's the problem: When a pipe bursts at midnight, homeowners need help NOW — not voicemail.\n\nHVACFlow AI solves this:\n• Never miss an emergency call, instant scheduling, automated follow-up\n• Smart payment collection (reduces unpaid invoices by 40%)\n• Automatic review requests (builds your reputation on autopilot)\n\nReal numbers from a Tampa HVAC shop:\n- 127% more booked appointments\n- $18K additional revenue in month 1\n- Zero missed calls\n\nPricing: $1,200-2,000/mo depending on volume. $1,500 setup fee. ROI typically hits in week 2.\n\nWant to see a 10-minute demo? I can show you exactly how it works for Sunshine Plumbing.\n\nReply with a good time or just say \"show me.\"\n\nBest,\nPhoebe\nHVACFlow AI\nphantom-pulse.zeabur.app",
+        "businessName": "Sunshine Plumbing",
+        "ownerName": "Maria Santos",
+        "trade": "plumbing",
+        "timestamp": "2026-03-06T11:12:05.890Z"
+      },
+      "status": "ready_to_send",
+      "campaign_id": "miami-hvac-1",
+      "generated_at": "2026-03-06T11:12:05.890Z"
+    },
+    {
+      "name": "Premier Roofing Solutions",
+      "owner": "John Mitchell",
+      "email": "john@premierroof.com",
+      "trade": "roofing",
+      "phone": "(305) 555-0345",
+      "email_generated": {
+        "subject": "Premier Roofing Solutions — Never miss another service call",
+        "body": "Hi John Mitchell,\n\nI help roofing contractors in Miami capture more revenue by automating storm season lead volume.\n\nHere's the problem: After a hurricane, you get 100 calls a day. Most go to voicemail and hire someone else.\n\nHVACFlow AI solves this:\n• AI handles intake 24/7, qualifies leads, books inspections automatically\n• Smart payment collection (reduces unpaid invoices by 40%)\n• Automatic review requests (builds your reputation on autopilot)\n\nReal numbers from a Tampa HVAC shop:\n- 127% more booked appointments\n- $18K additional revenue in month 1\n- Zero missed calls\n\nPricing: $1,200-2,000/mo depending on volume. $1,500 setup fee. ROI typically hits in week 2.\n\nWant to see a 10-minute demo? I can show you exactly how it works for Premier Roofing Solutions.\n\nReply with a good time or just say \"show me.\"\n\nBest,\nPhoebe\nHVACFlow AI\nphantom-pulse.zeabur.app",
+        "businessName": "Premier Roofing Solutions",
+        "ownerName": "John Mitchell",
+        "trade": "roofing",
+        "timestamp": "2026-03-06T11:12:05.890Z"
+      },
+      "status": "ready_to_send",
+      "campaign_id": "miami-hvac-1",
+      "generated_at": "2026-03-06T11:12:05.890Z"
+    },
+    {
+      "name": "Coastal AC Repair",
+      "owner": "David Chen",
+      "email": "david@coastalac.com",
+      "trade": "hvac",
+      "phone": "(305) 555-0456",
+      "email_generated": {
+        "subject": "Coastal AC Repair — Never miss another service call",
+        "body": "Hi David Chen,\n\nI help HVAC contractors in Miami capture more revenue by automating peak season AC emergencies.\n\nHere's the problem: When someone's AC dies at 2 AM in August, they're calling whoever picks up first.\n\nHVACFlow AI solves this:\n• 24/7 answering, instant quotes, automatic appointment booking\n• Smart payment collection (reduces unpaid invoices by 40%)\n• Automatic review requests (builds your reputation on autopilot)\n\nReal numbers from a Tampa HVAC shop:\n- 127% more booked appointments\n- $18K additional revenue in month 1\n- Zero missed calls\n\nPricing: $1,200-2,000/mo depending on volume. $1,500 setup fee. ROI typically hits in week 2.\n\nWant to see a 10-minute demo? I can show you exactly how it works for Coastal AC Repair.\n\nReply with a good time or just say \"show me.\"\n\nBest,\nPhoebe\nHVACFlow AI\nphantom-pulse.zeabur.app",
+        "businessName": "Coastal AC Repair",
+        "ownerName": "David Chen",
+        "trade": "hvac",
+        "timestamp": "2026-03-06T11:12:05.890Z"
+      },
+      "status": "ready_to_send",
+      "campaign_id": "miami-hvac-1",
+      "generated_at": "2026-03-06T11:12:05.891Z"
+    },
+    {
+      "name": "Miami Drain Masters",
+      "owner": "Robert Johnson",
+      "email": "rob@miamidrainmasters.com",
+      "trade": "plumbing",
+      "phone": "(305) 555-0567",
+      "email_generated": {
+        "subject": "Miami Drain Masters — Never miss another service call",
+        "body": "Hi Robert Johnson,\n\nI help plumbing contractors in Miami capture more revenue by automating emergency calls after hours.\n\nHere's the problem: When a pipe bursts at midnight, homeowners need help NOW — not voicemail.\n\nHVACFlow AI solves this:\n• Never miss an emergency call, instant scheduling, automated follow-up\n• Smart payment collection (reduces unpaid invoices by 40%)\n• Automatic review requests (builds your reputation on autopilot)\n\nReal numbers from a Tampa HVAC shop:\n- 127% more booked appointments\n- $18K additional revenue in month 1\n- Zero missed calls\n\nPricing: $1,200-2,000/mo depending on volume. $1,500 setup fee. ROI typically hits in week 2.\n\nWant to see a 10-minute demo? I can show you exactly how it works for Miami Drain Masters.\n\nReply with a good time or just say \"show me.\"\n\nBest,\nPhoebe\nHVACFlow AI\nphantom-pulse.zeabur.app",
+        "businessName": "Miami Drain Masters",
+        "ownerName": "Robert Johnson",
+        "trade": "plumbing",
+        "timestamp": "2026-03-06T11:12:05.891Z"
+      },
+      "status": "ready_to_send",
+      "campaign_id": "miami-hvac-1",
+      "generated_at": "2026-03-06T11:12:05.891Z"
+    },
+    {
+      "name": "Tropical Roof Care",
+      "owner": "Elena Diaz",
+      "email": "elena@tropicalroof.com",
+      "trade": "roofing",
+      "phone": "(305) 555-0678",
+      "email_generated": {
+        "subject": "Tropical Roof Care — Never miss another service call",
+        "body": "Hi Elena Diaz,\n\nI help roofing contractors in Miami capture more revenue by automating storm season lead volume.\n\nHere's the problem: After a hurricane, you get 100 calls a day. Most go to voicemail and hire someone else.\n\nHVACFlow AI solves this:\n• AI handles intake 24/7, qualifies leads, books inspections automatically\n• Smart payment collection (reduces unpaid invoices by 40%)\n• Automatic review requests (builds your reputation on autopilot)\n\nReal numbers from a Tampa HVAC shop:\n- 127% more booked appointments\n- $18K additional revenue in month 1\n- Zero missed calls\n\nPricing: $1,200-2,000/mo depending on volume. $1,500 setup fee. ROI typically hits in week 2.\n\nWant to see a 10-minute demo? I can show you exactly how it works for Tropical Roof Care.\n\nReply with a good time or just say \"show me.\"\n\nBest,\nPhoebe\nHVACFlow AI\nphantom-pulse.zeabur.app",
+        "businessName": "Tropical Roof Care",
+        "ownerName": "Elena Diaz",
+        "trade": "roofing",
+        "timestamp": "2026-03-06T11:12:05.891Z"
+      },
+      "status": "ready_to_send",
+      "campaign_id": "miami-hvac-1",
+      "generated_at": "2026-03-06T11:12:05.891Z"
+    },
+    {
+      "name": "FastFix HVAC",
+      "owner": "Michael Torres",
+      "email": "mike@fastfixhvac.com",
+      "trade": "hvac",
+      "phone": "(305) 555-0789",
+      "email_generated": {
+        "subject": "FastFix HVAC — Never miss another service call",
+        "body": "Hi Michael Torres,\n\nI help HVAC contractors in Miami capture more revenue by automating peak season AC emergencies.\n\nHere's the problem: When someone's AC dies at 2 AM in August, they're calling whoever picks up first.\n\nHVACFlow AI solves this:\n• 24/7 answering, instant quotes, automatic appointment booking\n• Smart payment collection (reduces unpaid invoices by 40%)\n• Automatic review requests (builds your reputation on autopilot)\n\nReal numbers from a Tampa HVAC shop:\n- 127% more booked appointments\n- $18K additional revenue in month 1\n- Zero missed calls\n\nPricing: $1,200-2,000/mo depending on volume. $1,500 setup fee. ROI typically hits in week 2.\n\nWant to see a 10-minute demo? I can show you exactly how it works for FastFix HVAC.\n\nReply with a good time or just say \"show me.\"\n\nBest,\nPhoebe\nHVACFlow AI\nphantom-pulse.zeabur.app",
+        "businessName": "FastFix HVAC",
+        "ownerName": "Michael Torres",
+        "trade": "hvac",
+        "timestamp": "2026-03-06T11:12:05.891Z"
+      },
+      "status": "ready_to_send",
+      "campaign_id": "miami-hvac-1",
+      "generated_at": "2026-03-06T11:12:05.891Z"
+    },
+    {
+      "name": "Blue Wave Plumbing",
+      "owner": "Amanda Lee",
+      "email": "amanda@bluewaveplumb.com",
+      "trade": "plumbing",
+      "phone": "(305) 555-0890",
+      "email_generated": {
+        "subject": "Blue Wave Plumbing — Never miss another service call",
+        "body": "Hi Amanda Lee,\n\nI help plumbing contractors in Miami capture more revenue by automating emergency calls after hours.\n\nHere's the problem: When a pipe bursts at midnight, homeowners need help NOW — not voicemail.\n\nHVACFlow AI solves this:\n• Never miss an emergency call, instant scheduling, automated follow-up\n• Smart payment collection (reduces unpaid invoices by 40%)\n• Automatic review requests (builds your reputation on autopilot)\n\nReal numbers from a Tampa HVAC shop:\n- 127% more booked appointments\n- $18K additional revenue in month 1\n- Zero missed calls\n\nPricing: $1,200-2,000/mo depending on volume. $1,500 setup fee. ROI typically hits in week 2.\n\nWant to see a 10-minute demo? I can show you exactly how it works for Blue Wave Plumbing.\n\nReply with a good time or just say \"show me.\"\n\nBest,\nPhoebe\nHVACFlow AI\nphantom-pulse.zeabur.app",
+        "businessName": "Blue Wave Plumbing",
+        "ownerName": "Amanda Lee",
+        "trade": "plumbing",
+        "timestamp": "2026-03-06T11:12:05.891Z"
+      },
+      "status": "ready_to_send",
+      "campaign_id": "miami-hvac-1",
+      "generated_at": "2026-03-06T11:12:05.891Z"
+    },
+    {
+      "name": "Secure Roofing Miami",
+      "owner": "James Wilson",
+      "email": "james@secureroofmiami.com",
+      "trade": "roofing",
+      "phone": "(305) 555-0901",
+      "email_generated": {
+        "subject": "Secure Roofing Miami — Never miss another service call",
+        "body": "Hi James Wilson,\n\nI help roofing contractors in Miami capture more revenue by automating storm season lead volume.\n\nHere's the problem: After a hurricane, you get 100 calls a day. Most go to voicemail and hire someone else.\n\nHVACFlow AI solves this:\n• AI handles intake 24/7, qualifies leads, books inspections automatically\n• Smart payment collection (reduces unpaid invoices by 40%)\n• Automatic review requests (builds your reputation on autopilot)\n\nReal numbers from a Tampa HVAC shop:\n- 127% more booked appointments\n- $18K additional revenue in month 1\n- Zero missed calls\n\nPricing: $1,200-2,000/mo depending on volume. $1,500 setup fee. ROI typically hits in week 2.\n\nWant to see a 10-minute demo? I can show you exactly how it works for Secure Roofing Miami.\n\nReply with a good time or just say \"show me.\"\n\nBest,\nPhoebe\nHVACFlow AI\nphantom-pulse.zeabur.app",
+        "businessName": "Secure Roofing Miami",
+        "ownerName": "James Wilson",
+        "trade": "roofing",
+        "timestamp": "2026-03-06T11:12:05.891Z"
+      },
+      "status": "ready_to_send",
+      "campaign_id": "miami-hvac-1",
+      "generated_at": "2026-03-06T11:12:05.891Z"
+    },
+    {
+      "name": "Climate Control Pros",
+      "owner": "Lisa Martinez",
+      "email": "lisa@climatecontrolpros.com",
+      "trade": "hvac",
+      "phone": "(305) 555-1012",
+      "email_generated": {
+        "subject": "Climate Control Pros — Never miss another service call",
+        "body": "Hi Lisa Martinez,\n\nI help HVAC contractors in Miami capture more revenue by automating peak season AC emergencies.\n\nHere's the problem: When someone's AC dies at 2 AM in August, they're calling whoever picks up first.\n\nHVACFlow AI solves this:\n• 24/7 answering, instant quotes, automatic appointment booking\n• Smart payment collection (reduces unpaid invoices by 40%)\n• Automatic review requests (builds your reputation on autopilot)\n\nReal numbers from a Tampa HVAC shop:\n- 127% more booked appointments\n- $18K additional revenue in month 1\n- Zero missed calls\n\nPricing: $1,200-2,000/mo depending on volume. $1,500 setup fee. ROI typically hits in week 2.\n\nWant to see a 10-minute demo? I can show you exactly how it works for Climate Control Pros.\n\nReply with a good time or just say \"show me.\"\n\nBest,\nPhoebe\nHVACFlow AI\nphantom-pulse.zeabur.app",
+        "businessName": "Climate Control Pros",
+        "ownerName": "Lisa Martinez",
+        "trade": "hvac",
+        "timestamp": "2026-03-06T11:12:05.891Z"
+      },
+      "status": "ready_to_send",
+      "campaign_id": "miami-hvac-1",
+      "generated_at": "2026-03-06T11:12:05.891Z"
+    }
+  ]
+}

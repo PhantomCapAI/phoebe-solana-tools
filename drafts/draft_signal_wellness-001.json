@@ -1,0 +1,14 @@
+{
+  "signal_id": "wellness-001",
+  "signal_name": "Self-Love Rituals",
+  "timestamp": "2026-02-16T12:00:00Z",
+  "sources": [
+    {"name": "SourceA", "url": "https://example-a.org"},
+    {"name": "SourceB", "url": "https://example-b.org"}
+  ],
+  "category": "Wellness / Self-Love",
+  "confidence": 0.88,
+  "summary": "Practical, low-cost self-care rituals for busy partners with quick-start steps.",
+  "status": "draft-only",
+  "approved_by": "Phantom Capital"
+}

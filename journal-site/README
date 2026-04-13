@@ -1,0 +1,17 @@
+Vibe Journal — Local, private journaling in the browser.
+
+How it works:
+- Write journal entries as Markdown-like text stored locally (via localStorage for this demo).
+- Use the in-browser editor to add new entries; entries appear in an archive with date, mood, and tags.
+- No data leaves your machine.
+
+How to run locally:
+- Open index.html in a modern browser.
+- Your entries are saved in your browser storage during this session. To persist, export or copy files from localStorage.
+
+Next steps you might add:
+- Persist to actual Markdown files in a real local filesystem (requires Electron or similar)
+- Add a real file API to read/write journal-YYYY-MM-DD.md files
+
+Tips:
+- Try adding an entry for today and exploring the mood/tags features.

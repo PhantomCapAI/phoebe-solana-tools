@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.bak
+*~
+*.tmp
+cloud_test.txt
+fox_test.txt
+remote_test.txt
+.env
+.env.*
+!.env.example
+*.key
+*.pem

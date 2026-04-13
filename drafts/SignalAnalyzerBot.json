@@ -1,0 +1,7 @@
+{
+  "agent_id": "SignalAnalyzerBot",
+  "role": "Draft analysis coordinator",
+  "mode": "draft-only",
+  "notes": "Placeholder sub-agent for handling draft reports; no external actions.",
+  "spawned_by": "Phantom Capital"
+}

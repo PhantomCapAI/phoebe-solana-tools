@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-02-16T13:35:00Z",
+  "title": "Draft Signals Dashboard",
+  "description": "Overview of in-progress draft signals for sandbox testing.",
+  "drafts": [
+    {
+      "signal_id": "test-001",
+      "signal_name": "synthetic_liquidity_check",
+      "timestamp": "2026-02-14T23:00:00-05:00",
+      "category": "Wellness / Relationship",
+      "status": "draft-only",
+      "sources": [
+        {"name": "SourceA", "url": "https://example-a.org"},
+        {"name": "SourceB", "url": "https://example-b.org"}
+      ],
+      "approved_by": "Phantom Capital"
+    },
+    {
+      "signal_id": "test-002",
+      "signal_name": "synthetic_liquidity_check_2",
+      "timestamp": "2026-02-14T23:15:00-05:00",
+      "category": "Wellness / Relationship",
+      "status": "draft-only",
+      "sources": [
+        {"name": "SourceA", "url": "https://example-a.org"},
+        {"name": "SourceB", "url": "https://example-b.org"}
+      ],
+      "approved_by": "Phantom Capital"
+    },
+    {
+      "signal_id": "adult-module",
+      "signal_name": "Adult Content Exploration",
+      "timestamp": "2026-02-16T13:25:00Z",
+      "category": "Adult Content",
+      "status": "draft-only",
+      "sources": [],
+      "approved_by": "Phantom Capital"
+    }
+  ]
+}

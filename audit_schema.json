@@ -1,0 +1,509 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openclaw.phoebe/schemas/audit_schema.json",
+  "title": "Phoebe Audit Log Entry",
+  "description": "JSON Schema for validating individual entries in audit_log.jsonl. Each line in the JSONL file must conform to this schema. Used by Phoebe (AI Agent Manager) on OpenClaw/Zeabur to ensure audit trail integrity, compliance, and queryability.",
+  "type": "object",
+  "required": [
+    "event_id",
+    "timestamp",
+    "event_type",
+    "agent_id",
+    "outcome",
+    "severity",
+    "correlation_id",
+    "details",
+    "checksum"
+  ],
+  "additionalProperties": false,
+  "properties": {
+
+    "event_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Globally unique identifier for this audit event (UUID v4).",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "examples": ["a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d"]
+    },
+
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp in UTC with timezone designator. All audit events use UTC to avoid timezone ambiguity.",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$",
+      "examples": [
+        "2025-02-22T14:30:00Z",
+        "2025-02-22T14:30:00.123456+00:00"
+      ]
+    },
+
+    "event_type": {
+      "type": "string",
+      "description": "Categorical identifier for the type of audited event. Must match one of the defined enum values.",
+      "enum": [
+        "pd_verification",
+        "attribution_check",
+        "content_moderation",
+        "tos_incident",
+        "crisis_detection",
+        "age_gate_check",
+        "pii_sanitization",
+        "sub_agent_spawn",
+        "sub_agent_terminate",
+        "capital_allocation",
+        "capital_disbursement",
+        "content_publish",
+        "content_unpublish",
+        "content_edit",
+        "affiliate_link_added",
+        "affiliate_disclosure_check",
+        "copyright_claim_received",
+        "copyright_dispute_filed",
+        "platform_api_call",
+        "user_session_start",
+        "user_session_end",
+        "config_change",
+        "schema_migration",
+        "manual_override",
+        "system_error",
+        "health_check",
+        "backup_created",
+        "data_export",
+        "data_deletion_request",
+        "gdpr_dsar_request",
+        "rate_limit_hit",
+        "authentication_event",
+        "permission_change"
+      ]
+    },
+
+    "agent_id": {
+      "type": "string",
+      "description": "Identifier of the agent or sub-agent that produced the event. 'phoebe' for the main agent; sub-agents use their assigned IDs (e.g., 'content_monolith', 'saas_toolsmith', 'capital_allocator').",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[a-z][a-z0-9_.-]*$",
+      "examples": [
+        "phoebe",
+        "content_monolith",
+        "saas_toolsmith",
+        "capital_allocator",
+        "dubbing_pipeline.narrator_01"
+      ]
+    },
+
+    "outcome": {
+      "type": "string",
+      "description": "Result of the audited operation.",
+      "enum": [
+        "pass",
+        "fail",
+        "block",
+        "escalate",
+        "warn",
+        "error",
+        "timeout",
+        "skipped",
+        "pending_review"
+      ]
+    },
+
+    "severity": {
+      "type": "string",
+      "description": "Severity level of the event. Used for alerting thresholds and log filtering.",
+      "enum": [
+        "debug",
+        "info",
+        "warn",
+        "error",
+        "critical"
+      ]
+    },
+
+    "correlation_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Links related audit events across a single workflow or pipeline execution. All events triggered by the same user action or automated pipeline run share a correlation_id.",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+
+    "details": {
+      "type": "object",
+      "description": "Event-specific payload. Structure varies by event_type. Must NOT contain raw PII — use redacted/hashed values only. See per-event-type schemas in the $defs section.",
+      "additionalProperties": true,
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Content title (for content-related events)."
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Source URL (for PD verification, attribution checks)."
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["youtube", "tiktok", "instagram", "twitter", "blog", "internal", "other"],
+          "description": "Target platform (for publishing and TOS events)."
+        },
+        "channel_id": {
+          "type": "string",
+          "description": "Platform channel/account identifier."
+        },
+        "content_id": {
+          "type": "string",
+          "description": "Platform-specific content identifier (video ID, post ID, etc.)."
+        },
+        "user_id": {
+          "type": "string",
+          "description": "Pseudonymized or hashed user identifier. Never store raw PII."
+        },
+        "session_id": {
+          "type": "string",
+          "description": "Session identifier for user-facing events."
+        },
+        "risk_level": {
+          "type": "string",
+          "enum": ["none", "low", "medium", "high", "critical"],
+          "description": "Assessed risk level (for moderation, crisis detection, etc.)."
+        },
+        "verdict": {
+          "type": "object",
+          "description": "Structured verdict object (output from verification functions).",
+          "additionalProperties": true
+        },
+        "result": {
+          "type": "object",
+          "description": "Structured result object (output from operational functions).",
+          "additionalProperties": true
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Monetary amount (for capital allocation/disbursement events)."
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "description": "ISO 4217 currency code.",
+          "examples": ["USD", "EUR", "GBP"]
+        },
+        "error_message": {
+          "type": "string",
+          "description": "Error description (for error/timeout outcomes)."
+        },
+        "stack_trace": {
+          "type": "string",
+          "description": "Truncated stack trace for debugging (max 2000 chars). Only for severity=error or severity=critical."
+        },
+        "config_key": {
+          "type": "string",
+          "description": "Configuration key that was changed (for config_change events)."
+        },
+        "old_value": {
+          "description": "Previous value of changed configuration."
+        },
+        "new_value": {
+          "description": "New value of changed configuration."
+        },
+        "niche": {
+          "type": "string",
+          "enum": ["educational", "motivational", "health_wellness", "finance_literacy", "trending_culture"],
+          "description": "Content niche (for publishing events)."
+        },
+        "prior_strikes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of prior TOS strikes before this event."
+        },
+        "strikes_after": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of TOS strikes after this event."
+        },
+        "pii_found": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Count of PII items detected and redacted."
+        },
+        "categories_hit": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of PII or moderation categories that matched."
+        },
+        "signal_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of crisis signals detected."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Free-text notes from the agent or human operator."
+        }
+      }
+    },
+
+    "checksum": {
+      "type": "string",
+      "description": "SHA-256 hex digest computed over the canonical JSON of all fields except 'checksum' itself (keys sorted). Used for tamper detection.",
+      "pattern": "^[0-9a-f]{64}$",
+      "examples": ["e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"]
+    }
+  },
+
+  "$defs": {
+    "pd_verification_details": {
+      "type": "object",
+      "description": "Expected details structure for event_type='pd_verification'.",
+      "required": ["title", "verdict"],
+      "properties": {
+        "title": { "type": "string" },
+        "source_url": { "type": "string", "format": "uri" },
+        "verdict": {
+          "type": "object",
+          "required": ["is_public_domain", "confidence", "reasons", "warnings"],
+          "properties": {
+            "is_public_domain": { "type": "boolean" },
+            "confidence": { "type": "string", "enum": ["high", "medium", "low"] },
+            "reasons": { "type": "array", "items": { "type": "string" } },
+            "warnings": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+
+    "attribution_check_details": {
+      "type": "object",
+      "description": "Expected details structure for event_type='attribution_check'.",
+      "required": ["result", "script_length"],
+      "properties": {
+        "result": {
+          "type": "object",
+          "required": ["all_present", "found", "missing"],
+          "properties": {
+            "all_present": { "type": "boolean" },
+            "found": { "type": "array" },
+            "missing": { "type": "array" },
+            "extra_attributions": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "script_length": { "type": "integer", "minimum": 0 }
+      }
+    },
+
+    "content_moderation_details": {
+      "type": "object",
+      "description": "Expected details structure for event_type='content_moderation'.",
+      "required": ["context", "result"],
+      "properties": {
+        "context": { "type": "string" },
+        "result": {
+          "type": "object",
+          "required": ["allowed", "matched_patterns", "severity", "recommendation"],
+          "properties": {
+            "allowed": { "type": "boolean" },
+            "matched_patterns": { "type": "array", "items": { "type": "string" } },
+            "severity": { "type": "string", "enum": ["none", "low", "medium", "high", "critical"] },
+            "recommendation": { "type": "string" }
+          }
+        }
+      }
+    },
+
+    "tos_incident_details": {
+      "type": "object",
+      "description": "Expected details structure for event_type='tos_incident'.",
+      "required": ["platform", "category", "result"],
+      "properties": {
+        "platform": { "type": "string" },
+        "category": { "type": "string" },
+        "channel_id": { "type": "string" },
+        "content_id": { "type": "string" },
+        "prior_strikes": { "type": "integer", "minimum": 0 },
+        "result": {
+          "type": "object",
+          "required": ["action", "severity", "strikes_after", "channel_at_risk", "escalation_needed", "plan"],
+          "properties": {
+            "action": { "type": "string" },
+            "severity": { "type": "string" },
+            "strikes_after": { "type": "integer" },
+            "channel_at_risk": { "type": "boolean" },
+            "cooldown_days": { "type": ["integer", "null"] },
+            "escalation_needed": { "type": "boolean" },
+            "plan": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "notes": { "type": "string" }
+      }
+    },
+
+    "crisis_detection_details": {
+      "type": "object",
+      "description": "Expected details structure for event_type='crisis_detection'. NOTE: raw message text and matched signal text are intentionally excluded for privacy.",
+      "required": ["user_id", "risk_level", "signal_count"],
+      "properties": {
+        "user_id": { "type": "string" },
+        "session_id": { "type": "string" },
+        "risk_level": { "type": "string", "enum": ["none", "low", "medium", "high", "critical"] },
+        "signal_count": { "type": "integer", "minimum": 1 }
+      }
+    },
+
+    "age_gate_check_details": {
+      "type": "object",
+      "description": "Expected details structure for event_type='age_gate_check'.",
+      "required": ["content_category", "result"],
+      "properties": {
+        "content_category": { "type": "string" },
+        "result": {
+          "type": "object",
+          "required": ["allowed", "required_age", "user_age", "verification_method", "warnings"],
+          "properties": {
+            "allowed": { "type": "boolean" },
+            "required_age": { "type": "integer" },
+            "user_age": { "type": ["integer", "null"] },
+            "verification_method": { "type": "string", "enum": ["date_of_birth", "self_reported", "none"] },
+            "warnings": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+
+    "pii_sanitization_details": {
+      "type": "object",
+      "description": "Expected details structure for event_type='pii_sanitization'. NOTE: actual PII values are never logged.",
+      "required": ["pii_found", "categories_hit"],
+      "properties": {
+        "pii_found": { "type": "integer", "minimum": 0 },
+        "categories_hit": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "ssn", "email", "phone_us", "phone_intl", "credit_card",
+              "ip_address", "date_of_birth", "passport", "iban", "drivers_license_us"
+            ]
+          }
+        }
+      }
+    },
+
+    "capital_allocation_details": {
+      "type": "object",
+      "description": "Expected details structure for event_type='capital_allocation' or 'capital_disbursement'.",
+      "required": ["amount", "currency"],
+      "properties": {
+        "amount": { "type": "number", "minimum": 0 },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "recipient_agent": { "type": "string" },
+        "purpose": { "type": "string" },
+        "budget_category": {
+          "type": "string",
+          "enum": ["content_production", "tooling", "ads", "infrastructure", "talent", "legal", "other"]
+        },
+        "approval_status": {
+          "type": "string",
+          "enum": ["auto_approved", "pending_review", "human_approved", "rejected"]
+        }
+      }
+    },
+
+    "sub_agent_lifecycle_details": {
+      "type": "object",
+      "description": "Expected details structure for event_type='sub_agent_spawn' or 'sub_agent_terminate'.",
+      "required": ["sub_agent_id"],
+      "properties": {
+        "sub_agent_id": { "type": "string" },
+        "sub_agent_type": {
+          "type": "string",
+          "examples": ["content_creator", "moderator", "publisher", "analyst", "narrator"]
+        },
+        "parent_agent_id": { "type": "string" },
+        "reason": { "type": "string" },
+        "runtime_seconds": { "type": "number", "minimum": 0 },
+        "exit_code": { "type": "integer" }
+      }
+    },
+
+    "config_change_details": {
+      "type": "object",
+      "description": "Expected details structure for event_type='config_change'.",
+      "required": ["config_key", "new_value"],
+      "properties": {
+        "config_key": { "type": "string" },
+        "old_value": {},
+        "new_value": {},
+        "changed_by": { "type": "string" },
+        "reason": { "type": "string" }
+      }
+    }
+  },
+
+  "validation_rules": {
+    "_doc": "Additional cross-field validation rules that go beyond basic JSON Schema. These should be enforced programmatically.",
+    "rules": [
+      {
+        "id": "vr_001",
+        "description": "If severity is 'critical', outcome must be one of: 'block', 'escalate', 'error'.",
+        "condition": "severity == 'critical'",
+        "requirement": "outcome in ['block', 'escalate', 'error']"
+      },
+      {
+        "id": "vr_002",
+        "description": "If event_type is 'crisis_detection', severity must be 'warn' or 'critical'.",
+        "condition": "event_type == 'crisis_detection'",
+        "requirement": "severity in ['warn', 'critical']"
+      },
+      {
+        "id": "vr_003",
+        "description": "If event_type is 'capital_allocation' or 'capital_disbursement', details must include 'amount' and 'currency'.",
+        "condition": "event_type in ['capital_allocation', 'capital_disbursement']",
+        "requirement": "'amount' in details and 'currency' in details"
+      },
+      {
+        "id": "vr_004",
+        "description": "Checksum must be valid SHA-256 of the entry minus the checksum field (keys sorted, canonical JSON).",
+        "condition": "always",
+        "requirement": "hashlib.sha256(json.dumps({k:v for k,v in entry.items() if k != 'checksum'}, sort_keys=True).encode()).hexdigest() == entry['checksum']"
+      },
+      {
+        "id": "vr_005",
+        "description": "Timestamp must not be in the future (allow 5-minute clock skew).",
+        "condition": "always",
+        "requirement": "parsed_timestamp <= now_utc + timedelta(minutes=5)"
+      },
+      {
+        "id": "vr_006",
+        "description": "If outcome is 'error' or 'timeout', details should include 'error_message'.",
+        "condition": "outcome in ['error', 'timeout']",
+        "requirement": "'error_message' in details"
+      },
+      {
+        "id": "vr_007",
+        "description": "The details object must NEVER contain fields matching known raw PII patterns (SSN, unredacted email, credit card numbers).",
+        "condition": "always",
+        "requirement": "No values in details match PII regex patterns from phoebe_ops._PII_PATTERNS"
+      },
+      {
+        "id": "vr_008",
+        "description": "If event_type is 'sub_agent_spawn', details must include 'sub_agent_id'.",
+        "condition": "event_type == 'sub_agent_spawn'",
+        "requirement": "'sub_agent_id' in details"
+      },
+      {
+        "id": "vr_009",
+        "description": "If event_type is 'config_change', details must include 'config_key' and 'new_value'.",
+        "condition": "event_type == 'config_change'",
+        "requirement": "'config_key' in details and 'new_value' in details"
+      },
+      {
+        "id": "vr_010",
+        "description": "agent_id must match the lowercase alphanumeric + underscore/dot/dash pattern.",
+        "condition": "always",
+        "requirement": "re.match(r'^[a-z][a-z0-9_.-]*$', agent_id)"
+      }
+    ]
+  }
+}
+

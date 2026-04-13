@@ -1,0 +1,13 @@
+{
+  "signal_id": "test-001",
+  "signal_name": "synthetic_liquidity_check",
+  "timestamp": "2026-02-14T23:00:00-05:00",
+  "sources": [
+    {"name": "SourceA", "url": "https://example-a.org"},
+    {"name": "SourceB", "url": "https://example-b.org"}
+  ],
+  "confidence": 0.85,
+  "summary": "This is a sandbox test signal to validate 2-source draft reporting.",
+  "status": "draft-only",
+  "approved_by": "Phantom Capital"
+}

@@ -1,0 +1,14 @@
+{
+  "signal_id": "wellness-002",
+  "signal_name": "Consent, Comfort, and Curiosity",
+  "timestamp": "2026-02-16T12:05:00Z",
+  "sources": [
+    {"name": "SourceA", "url": "https://example-a.org"},
+    {"name": "SourceB", "url": "https://example-b.org"}
+  ],
+  "category": "Wellness / Sexual Wellness",
+  "confidence": 0.84,
+  "summary": "Bite-sized explainers on consent, comfort, and curiosity with inclusive language.",
+  "status": "draft-only",
+  "approved_by": "Phantom Capital"
+}

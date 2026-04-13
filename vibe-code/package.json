@@ -1,0 +1,12 @@
+{
+  "name": "vibe-code",
+  "version": "0.1.0",
+  "description": "Tiny vibe generator skeleton",
+  "main": "index.js",
+  "bin": { "vibe": "index.js" },
+  "scripts": {
+    "start": "node index.js",
+    "test": "echo \"No tests defined yet\" && exit 0"
+  },
+  "license": "MIT"
+}

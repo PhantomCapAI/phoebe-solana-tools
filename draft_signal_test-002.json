@@ -1,0 +1,13 @@
+{
+  "signal_id": "test-002",
+  "signal_name": "synthetic_liquidity_check_2",
+  "timestamp": "2026-02-14T23:15:00-05:00",
+  "sources": [
+    {"name": "SourceA", "url": "https://example-a.org"},
+    {"name": "SourceB", "url": "https://example-b.org"}
+  ],
+  "confidence": 0.88,
+  "summary": "Second sandbox draft signal to validate multi-signal workflow.",
+  "status": "draft-only",
+  "approved_by": "Phantom Capital"
+}

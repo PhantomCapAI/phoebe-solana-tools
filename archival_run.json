@@ -1,0 +1,6 @@
+{
+  "action": "archive_drafts",
+  "retention_days": 7,
+  "target_path": "drafts/archive/",
+  "status": "scheduled"
+}

@@ -1,0 +1,101 @@
+{
+  "sub_agents": [
+    {
+      "id": "content_monolith",
+      "name": "Content Monolith",
+      "role": "YouTube/TikTok Automation",
+      "status": "draft",
+      "session_id": null,
+      "charter": {
+        "primary_goal": "Faceless YouTube/TikTok channels for ad revenue",
+        "revenue_focus": "Ad revenue + affiliate commissions",
+        "kpis": {
+          "views_target": 50000,
+          "revenue_target": 150,
+          "margin": 0.6
+        },
+        "risk_tier": "medium",
+        "capital_allocated": 100
+      },
+      "created_at": "2026-02-22",
+      "created_by": "Phoebe"
+    },
+    {
+      "id": "digital_merchant",
+      "name": "Digital Merchant",
+      "role": "Blog + Affiliates + E-commerce",
+      "status": "draft",
+      "session_id": null,
+      "charter": {
+        "primary_goal": "SEO-driven blog with affiliate products",
+        "revenue_focus": "Product sales + affiliate commissions",
+        "kpis": {
+          "traffic_target": 10000,
+          "conversion_rate": 0.01,
+          "revenue_target": 200,
+          "margin": 0.7
+        },
+        "risk_tier": "low",
+        "capital_allocated": 100
+      },
+      "created_at": "2026-02-22",
+      "created_by": "Phoebe"
+    },
+    {
+      "id": "wellness_architect",
+      "name": "Relationship & Wellness Architect",
+      "role": "Adult/Sexual Wellness Subscriptions (TOS-Compliant)",
+      "status": "draft",
+      "session_id": null,
+      "charter": {
+        "primary_goal": "Educational wellness subscriptions (age-gated, non-explicit)",
+        "revenue_focus": "Monthly subscriptions + PPV content",
+        "kpis": {
+          "subscribers_target": 100,
+          "arpu": 15,
+          "revenue_target": 300,
+          "margin": 0.75
+        },
+        "risk_tier": "high",
+        "capital_allocated": 100,
+        "compliance_notes": "Age-gating mandatory, use Patreon/Memberful, no explicit imagery"
+      },
+      "created_at": "2026-02-22",
+      "created_by": "Phoebe"
+    },
+    {
+      "id": "saas_toolsmith",
+      "name": "SaaS & Toolsmith",
+      "role": "Micro-SaaS + Chatbots",
+      "status": "draft",
+      "session_id": null,
+      "charter": {
+        "primary_goal": "Relationship advice chatbot subscription",
+        "revenue_focus": "Per-session fees + subscriptions",
+        "kpis": {
+          "users_target": 500,
+          "paid_conversion": 0.05,
+          "revenue_target": 150,
+          "margin": 0.5
+        },
+        "risk_tier": "medium-high",
+        "capital_allocated": 50
+      },
+      "created_at": "2026-02-22",
+      "created_by": "Phoebe"
+    }
+  ],
+  "capital_pool": {
+    "total_usdc": 400,
+    "allocated": 350,
+    "reserve": 50,
+    "wallet_address": "your-coinbase-wallet-here",
+    "status": "simulation_only"
+  },
+  "phase_1_targets": {
+    "month_1": 500,
+    "month_2": 1500,
+    "month_3": 3000,
+    "phase_1_goal": 10000
+  }
+}

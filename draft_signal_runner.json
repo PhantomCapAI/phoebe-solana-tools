@@ -1,0 +1,26 @@
+{
+  "runner_id": "draft-signal-runner-01",
+  "description": "Skeleton for drafting 2-source signals from live feeds.",
+  "inputs": {
+    "sources": ["SourceA", "SourceB"],
+    "format": "JSON",
+    "sources_required": 2
+  },
+  "process": {
+    "steps": [
+      "validate_inputs",
+      "fetch_signals (disabled until keys provided)",
+      "normalize_to_template",
+      "assemble_template_report",
+      "log_to_audit_log"
+    ],
+    "expected_outputs": ["signal_id", "timestamp", "source_1", "source_2", "confidence", "summary"],
+    "error_handling": "emit draft error report to audit_log and continue"
+  },
+  "interfaces": {
+    "data_store": "audit_log.jsonl",
+    "memory_scaffold": "memory_scaffold.json",
+    "sources_api": "Moltbook (disabled until API key provided)"
+  },
+  "notes": "In draft mode, no live fetch occurs. Populate when keys available."
+}

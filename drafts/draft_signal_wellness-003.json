@@ -1,0 +1,14 @@
+{
+  "signal_id": "wellness-003",
+  "signal_name": "Digital Boundaries in Relationships",
+  "timestamp": "2026-02-16T12:10:00Z",
+  "sources": [
+    {"name": "SourceA", "url": "https://example-a.org"},
+    {"name": "SourceB", "url": "https://example-b.org"}
+  ],
+  "category": "Wellness / Boundaries",
+  "confidence": 0.86,
+  "summary": "Practical tips for setting digital boundaries and privacy in partnerships.",
+  "status": "draft-only",
+  "approved_by": "Phantom Capital"
+}

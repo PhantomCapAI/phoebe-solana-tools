@@ -1,0 +1,13 @@
+{
+  "signal_id": "mock-003",
+  "signal_name": "real_time_batch_placeholder_2",
+  "timestamp": "2026-02-16T04:30:00Z",
+  "sources": [
+    {"name": "SourceA", "url": "https://example-a.org"},
+    {"name": "SourceB", "url": "https://example-b.org"}
+  ],
+  "confidence": 0.92,
+  "summary": "Second mock 2-source draft to validate workflow.",
+  "status": "draft-only",
+  "approved_by": "Phantom Capital"
+}

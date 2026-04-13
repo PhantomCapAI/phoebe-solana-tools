@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Vibe Journal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <h1>Your Vibe Journal</h1>
+    <p>Write, reflect, and find your spark — locally, privately.</p>
+  </header>
+  <main id="app" class="container">
+    <section class="editor">
+      <h2>New Entry</h2>
+      <textarea id="entry" placeholder="What did you notice today?" rows="6"></textarea>
+      <div class="meta">
+        <input id="tags" placeholder="#tags e.g. mood, growth" />
+        <input id="mood" placeholder="Mood (happy, focused, calm)" />
+      </div>
+      <button id="save">Save Entry</button>
+    </section>
+    <section class="archive">
+      <h2>Archive</h2>
+      <div id="list" class="list"></div>
+    </section>
+  </main>
+  <script src="scripts.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "signal_id": "placeholder-real1",
+  "signal_name": "real_time_batch_placeholder",
+  "timestamp": "2026-02-16T04:00:00Z",
+  "sources": [
+    {"name": "SourceA", "url": "https://example-a.org"},
+    {"name": "SourceB", "url": "https://example-b.org"}
+  ],
+  "confidence": 1.00,
+  "summary": "Placeholder draft for upcoming real signal batch; will be replaced with actual data on arrival.",
+  "status": "draft-only",
+  "approved_by": "Phantom Capital"
+}
